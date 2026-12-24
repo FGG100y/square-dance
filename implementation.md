@@ -39,7 +39,7 @@
 | `doc/square_dance.txt` | Vim 帮助，列出按键、改绑、高亮、限制和错误处理 |
 | `test/unit.vim`、`test/integration.vim`、`test/run.sh` | 匹配与会话测试、真实窗口测试、统一入口 |
 
-采用 UTF-8 Vimscript。普通用户安装时直接获得字典。Python 仅用于开发时重建数据。不要从旧 Python 草稿引入运行时依赖。
+采用 UTF-8 Vimscript。普通用户安装时直接获得字典。Python 仅用于开发时重建数据。
 
 ## 3. 入口与环境检查
 
