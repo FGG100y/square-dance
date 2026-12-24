@@ -1,0 +1,70 @@
+*square_dance.txt*  square-dance 中文简拼跳转
+
+                                                        *square-dance*
+在普通模式输入拼音首字母，按空格或回车跳到高亮片段的第一个字。
+默认在本屏筛选，按 CTRL-N 或 CTRL-P 可跨屏查找。
+
+                                                        *square-dance-usage*
+例如“提高系统的稳定性”中，输入 CTRL-S w d x <Space> 跳到“稳”，
+输入 CTRL-S d x <Space> 跳到“定”。仅输入简拼时仍需确认。
+
+    CTRL-S          进入会话                        *<Plug>(SquareDanceEnter)*
+    a-z、A-Z        追加一个字母，忽略大小写
+    <Tab>           选择下一个候选
+    <S-Tab>         选择上一个候选
+    <Space>、<CR>   确认当前选择
+    {数字}j / k     指定下方或上方相对行，详见 |square-dance-lines|
+    0               指定当前行
+    <BS>、CTRL-H    撤回末尾字母、方向或数字，恢复上一轮选择
+    CTRL-F、CTRL-B  向下、向上翻页，保留简拼
+    CTRL-N、CTRL-P  在本文件中查找下一处、上一处，见 |square-dance-navigation|
+    CTRL-U          清空查询，留在当前页
+    <Esc>、CTRL-C   取消，恢复搜索前的光标和视图
+
+命令行的 1/2 表示选中了两个候选中的第一个。优先选择与光标相差的
+屏幕行数最少的起点，然后比较列差。等距时优先选择光标之后的起点。
+Tab 循环选择。继续输入时尽量保留选中的起点。无匹配时可退格修改。
+
+                                                   *square-dance-navigation*
+例如输入 CTRL-S sjk 后，即使本屏没有“数据库”，也可以按 CTRL-N 查找。
+CTRL-N 和 CTRL-P 从选中项按文档顺序查找，无候选时从当前光标开始。
+查找到边界时遵循 'wrapscan'。若没有其他匹配，保留当前选择和视图。
+Tab 仅在本屏循环。预览结果后按空格或回车确认，按 Esc 返回原处。
+
+CTRL-F 和 CTRL-B 采用 Vim 的翻页步长，允许在空查询时浏览。翻页或
+成功跨屏后保留简拼并清除行号限定，按新窗口位置重新计算相对行号。
+命令行只显示当前候选的序号和数量。
+
+                                                        *square-dance-lines*
+有候选后输入相对行号。CTRL-S xt5k 选择上方第 5 行的“系统”，
+CTRL-S sjk12j 选择下方第 12 行的“数据库”。单独的 0 选择当前行。
+只有正整数后的小写 j 和 k 表示方向。输入 1 会保留上下 1、10、11
+等行的候选，等待方向时空格、回车和 Tab 无效。
+
+指定行只有一处匹配时立即跳转。多处时从左到右选择，可继续输入
+简拼或用 Tab 切换，空格或回车确认。指定行无匹配时可改按另一方向。
+退格撤回方向后可以修改行号。关闭的折叠占一行，自动折行不增加行号。
+无需开启 'relativenumber'。
+
+                                                       *square-dance-options*
+若终端截获 CTRL-S，或已有其他映射，在 vimrc 中预先指定入口： >
+    nmap <silent> <Leader>s <Plug>(SquareDanceEnter)
+<
+已有入口或 CTRL-S 已被占用时，不安装默认按键。
+
+                                                     *square-dance-highlight*
+普通候选使用 IncSearch，当前选中项使用 Search。可在加载配色后修改： >
+    highlight! link SquareDanceMatch IncSearch
+    highlight! link SquareDanceCurrent Search
+<
+                                                   *square-dance-limitations*
+需要 Vim 9.0+、UTF-8 和普通模式。暂不支持 Neovim 或 'rightleft'。
+每个字母对应一个简体字表中的汉字或一个 ASCII 字母。默认取常用读音，
+白名单中的多音字可用额外首字母。例如“银行”可用 yh，“行为”可用
+xw，“格修”只匹配 gx。插件不按词义判断读音。zh、ch、sh 取 z、c、s。
+空格、标点、数字、字典外字符和换行阻断匹配。自动折行不阻断匹配。
+
+起点不能是启动时的光标位置，完整范围须可见。关闭的折叠和无法可靠定位
+的隐藏行会跳过。若外部操作改变窗口、文本或视图，请重新开始。
+
+vim:tw=78:ts=8:noet:ft=help:norl:
