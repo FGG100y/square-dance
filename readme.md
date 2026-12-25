@@ -4,6 +4,38 @@
 
 > **开发版** · 已实现普通模式简拼跳转，在 Vim 9.2 上测试。
 
+## 安装
+
+需要 Vim 9.0+ 和 UTF-8。插件自带拼音字典，日常使用无需 Python。当前支持普通模式下的简体中文和 ASCII 字母搜索，暂不支持 Neovim、从右向左显示的窗口或跨文件搜索。
+
+以下方式任选一种。安装后重启 Vim，打开中文文档，在普通模式按 **Ctrl-S**，输入 `wd` 搜索“文档”，按空格确认或 Esc 取消。
+
+### Vim 原生 package
+
+在终端执行以下命令。Vim 会在启动时自动加载插件。
+
+```sh
+git clone https://github.com/FGG100y/square-dance.git ~/.vim/pack/vendor/start/square-dance
+```
+
+首次安装后，在 Vim 中执行 `:helptags ~/.vim/pack/vendor/start/square-dance/doc` 生成帮助索引。之后可用 `:help square-dance` 查看按键说明。
+
+### vim-plug
+
+在 vimrc 的 `plug#begin()` 和 `plug#end()` 之间添加以下配置，重新加载 vimrc 后执行 `:PlugInstall`。
+
+```vim
+Plug 'FGG100y/square-dance'
+```
+
+### 从已有仓库临时试用
+
+在仓库根目录运行以下命令，将“文件名”替换为要编辑的文件。该命令只在本次 Vim 会话中加载插件。
+
+```sh
+vim -Nu NONE --cmd 'let &rtp = getcwd() . "," . &rtp' -c 'runtime plugin/square_dance.vim' 文件名
+```
+
 ## 从想修改的字开始输入
 
 假设光标在第三行的“请”上，你想改第一行的“定”。
@@ -80,23 +112,7 @@
 - 本屏只高亮完整可见的片段。同一行自动折行后仍可匹配。关闭的折叠和受文字隐藏影响而无法准确定位的行会跳过，后者会有提示。
 - 启动时光标所在字符不作为起点。本屏候选先按与光标相差的屏幕行数排序，再比较列差，等距时优先选光标之后的候选。Tab 切换时光标留在原位。
 
-## 安装与配置
-
-已有本地仓库时，可在 vimrc 中将仓库根目录加入运行时路径。将示例路径改成实际路径，重启 Vim 即可。
-
-```vim
-set runtimepath^=~/path/to/square-dance
-```
-
-只想试用一次，可在仓库根目录启动：
-
-```sh
-vim -Nu NONE --cmd 'let &rtp = getcwd() . "," . &rtp' -c 'runtime plugin/square_dance.vim' 文件名
-```
-
-执行 `:helptags doc` 可在仓库根目录生成帮助索引，之后用 `:help square-dance` 查看。
-
-第一版面向 Vim 9.0+、UTF-8、普通模式和简体中文。暂不支持 Neovim、从右向左显示的窗口或跨文件搜索。拼音字典随插件提供，日常使用无需 Python。
+## 快捷键与高亮配置
 
 已有的 `<C-s>` 映射会保留。如果终端截获 Ctrl-S，或你习惯其他按键，可在 vimrc 中预先指定入口。插件检测到自定义入口后会跳过默认映射。
 
@@ -124,4 +140,6 @@ python3 scripts/gen_pinyin.py /path/to/pinyin-data
 python3 scripts/gen_pinyin.py /path/to/pinyin-data --check
 ```
 
-本仓库尚未添加项目许可证。
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。拼音数据的上游版权声明和许可条款见 [data/NOTICE](data/NOTICE)。
