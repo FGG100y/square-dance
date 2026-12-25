@@ -1,0 +1,44 @@
+name: Vim tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Vim ${{ matrix.vim }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        vim: ['9.0.0000', '9.1.0000', '9.2.0000']
+    env:
+      LANG: C.UTF-8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check out Vim v${{ matrix.vim }}
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: vim/vim
+          ref: refs/tags/v${{ matrix.vim }}
+          path: .vim-src
+          persist-credentials: false
+      - name: Build terminal Vim
+        working-directory: .vim-src
+        run: |
+          ./configure --with-features=huge --enable-gui=no --without-x --disable-nls
+          make -C src -j"$(nproc)" vim
+          echo "$PWD/src" >> "$GITHUB_PATH"
+          echo "VIMRUNTIME=$PWD/runtime" >> "$GITHUB_ENV"
+      - name: Run unit and terminal integration tests
+        run: |
+          test "$(command -v vim)" = "$GITHUB_WORKSPACE/.vim-src/src/vim"
+          vim --version
+          test/run.sh

@@ -1,8 +1,10 @@
 # square-dance
 
+[![Vim 9.0、9.1、9.2 测试](https://github.com/FGG100y/square-dance/actions/workflows/vim.yml/badge.svg?branch=main)](https://github.com/FGG100y/square-dance/actions/workflows/vim.yml)
+
 在 Vim 里用拼音首字母定位中文，保持英文输入状态就能修改眼前的字。继续输入可以逐步排除其他候选。候选直接在原文上高亮，按空格跳到选中片段的第一个字。
 
-> **开发版** · 已实现普通模式简拼跳转，在 Vim 9.2 上测试。
+> **开发版** · 已实现普通模式简拼跳转，持续测试 Vim 9.0、9.1 和 9.2。
 
 ![按 Ctrl-S 输入 wdx，匹配从 8 处缩小到 1 处，按空格跳到“稳定性”](doc/demo/pinyin.gif)
 
@@ -139,7 +141,9 @@ highlight! link SquareDanceCurrent Search
 
 补充常用读音时，在 `scripts/polyphones.txt` 中按 `行 háng 银行` 的格式添加一行。只有首字母不同的读音才需要补充。修改后重新生成字典，重启 Vim 以加载新数据。
 
-在仓库根目录执行 `test/run.sh` 运行测试。集成测试使用 Linux 的 `script` 和 `timeout` 创建固定大小的终端。仅重建字典时需要 Python 3.8+，请使用 NOTICE 指定提交的本地 pinyin-data 仓库。
+[GitHub Actions](.github/workflows/vim.yml) 在推送和 Pull Request 时分别构建 Vim 9.0.0000、9.1.0000、9.2.0000，运行单元测试和终端集成测试，也可在 Actions 页面手动触发。
+
+在仓库根目录执行 `test/run.sh`，可用当前环境的 Vim 运行同一套测试。集成测试使用 Linux 的 `script` 和 `timeout` 创建固定大小的终端。仅重建字典时需要 Python 3.8+，请使用 NOTICE 指定提交的本地 pinyin-data 仓库。
 
 ```sh
 python3 scripts/gen_pinyin.py /path/to/pinyin-data

@@ -129,12 +129,11 @@ function! s:delete(marks, group) abort
   if !has_key(a:marks, a:group)
     return
   endif
-  let id = a:marks[a:group]
+  let ids = a:marks[a:group]
   if win_id2tabwin(a:marks.win)[0] != 0
     for match in getmatches(a:marks.win)
-      if match.id == id && match.group ==# a:group
-        call matchdelete(id, a:marks.win)
-        break
+      if match.group ==# a:group && index(ids, match.id) >= 0
+        call matchdelete(match.id, a:marks.win)
       endif
     endfor
   endif
@@ -150,11 +149,15 @@ function! square_dance#window#clear(marks) abort
 endfunction
 
 function! s:add(marks, group, positions, priority) abort
-  let id = matchaddpos(a:group, a:positions, a:priority)
-  if id < 0
-    throw 'square-dance: 无法添加高亮 ' . a:group
-  endif
-  let a:marks[a:group] = id
+  let a:marks[a:group] = []
+  let size = has('patch-9.0.0620') ? len(a:positions) : 8
+  for start in range(0, len(a:positions) - 1, size)
+    let id = matchaddpos(a:group, a:positions[start : start + size - 1], a:priority)
+    if id < 0
+      throw 'square-dance: 无法添加高亮 ' . a:group
+    endif
+    call add(a:marks[a:group], id)
+  endfor
 endfunction
 
 function! s:ranges(hits) abort

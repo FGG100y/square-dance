@@ -63,13 +63,13 @@ try
   call assert_notequal(screenattr(1,1),screenattr(1,5))
   let current_attr = screenattr(1,1)
   let match_attr = screenattr(1,5)
-  let mid = marks.SquareDanceMatch
+  let mid = marks.SquareDanceMatch[0]
   let frame.index = 1
   call square_dance#window#paint(marks,frame,1)
   redraw!
   call assert_equal(match_attr, screenattr(1,1))
   call assert_equal(current_attr, screenattr(1,5))
-  call assert_equal(mid,marks.SquareDanceMatch)
+  call assert_equal(mid,marks.SquareDanceMatch[0])
   call matchdelete(mid)
   call square_dance#window#clear(marks)
   call square_dance#window#clear(marks)
@@ -182,10 +182,12 @@ try
   call square_dance#search#append(state,'s')
   let frame = square_dance#search#frame(state)
   call assert_equal(149,len(frame.hits))
+  let previous_matches = getmatches()
   call square_dance#window#paint(marks,frame,0)
   redraw!
   call assert_notequal(screenattr(15,37),screenattr(15,39))
   call square_dance#window#clear(marks)
+  call assert_equal(previous_matches, getmatches())
   enew!
   set nowrapscan nowrap
   call setline(1, repeat(['空'], 140))
