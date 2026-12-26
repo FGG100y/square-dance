@@ -1,6 +1,6 @@
 # square-dance 设计文档
 
-> 2026-12-24 修订，开发版。本文定义第一版的目标行为。使用示例见 [README](readme.md)，实现步骤和验收用例见 [实施方案](implementation.md)。
+> 2026-12-24 修订，适用于 v0.1.0。本文定义第一版的目标行为。使用示例见 [README](readme.md)，实现步骤和验收用例见 [实施方案](implementation.md)。
 
 ## 1. 用户要解决的问题
 
